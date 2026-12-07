@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script></head><body>
+<template>
+  <style>
+@font-face{font-family:"Inter Display";src:url("assets/fonts/InterDisplay-Black.otf");font-weight:900}
+@font-face{font-family:"InterK";src:url("assets/fonts/Inter-Bold.otf");font-weight:700}
+@font-face{font-family:"InterK";src:url("assets/fonts/Inter-Medium.otf");font-weight:500}:root{--ink:#f4efe6;--muted:#a59c8d;--amber:#f2a93b;--red:#ef4b3f;--green:#6cc57a;--bg:#0d0c0a}
+#s3-root{position:absolute;inset:0;font-family:"InterK",sans-serif;color:var(--ink)}
+.col{position:absolute;left:120px;width:760px;top:300px;height:760px}
+.panel{position:absolute;inset:0}
+.kick{font:700 30px "InterK";letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.kick.red{color:var(--red)} .kick.green{color:var(--green)}
+.h{font:900 92px/1.0 "Inter Display";letter-spacing:-.02em;text-transform:uppercase;margin-top:18px}
+.h.xl{font-size:124px}
+.p{font:500 44px/1.2 "InterK";color:var(--muted);margin-top:28px}
+svg circle,svg rect{transform-box:fill-box;transform-origin:center}
+.amber{color:var(--amber)} .red{color:var(--red)} .green{color:var(--green)}
+.row{display:flex;align-items:center;gap:26px;margin-top:30px}
+.ico{flex:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 38px "Inter Display";color:#0d0c0a}
+.ico.x{background:var(--red)} .ico.v{background:var(--green)} .ico.n{background:var(--amber)}
+.rt{font:700 42px/1.15 "InterK"}
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px}
+.chip{padding:18px 30px;border-radius:999px;border:3px solid var(--amber);font:700 40px "InterK"}
+.chip.g{border-color:var(--green)}
+.big{font:900 200px/0.9 "Inter Display";letter-spacing:-.03em}
+.card{border-radius:28px;padding:30px 34px;margin-top:26px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1)}
+</style>
+  <div id="s3-root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="col">
+    <div class="kick green" data-at="0">02 · Не істеу керек</div>
+    <div class="panel" style="top:70px" data-out="3.9">
+      <div style="display:flex;align-items:flex-end;gap:30px" data-at="0.1"><div class="big green">1</div><div class="h" style="margin-bottom:14px">Сабыр<br>сақтау</div></div>
+      <div class="p" data-at="1.89">Үрейленген адам қате шешім қабылдайды.</div>
+    </div>
+    <div class="panel" style="top:70px" data-out="12.42">
+      <div style="display:flex;align-items:flex-end;gap:30px" data-at="3.96"><div class="big green">2</div><div class="h" style="margin-bottom:14px">Су</div></div>
+      <div style="display:flex;gap:24px;margin-top:20px">
+        <div class="card" style="flex:1" data-at="5.74"><div class="kick">Тамақсыз</div><div class="h">3 апта</div></div>
+        <div class="card" style="flex:1;border-color:var(--red)" data-at="7.72"><div class="kick red">Сусыз</div><div class="h red">3 күн</div></div>
+      </div>
+      <div class="card" data-at="9.8" style="display:flex;align-items:center;gap:28px"><div class="h amber" style="margin:0">3 л</div><div class="rt">әр адамға<br>күніне</div></div>
+    </div>
+    <div class="panel" style="top:70px" data-out="22.37">
+      <div style="display:flex;align-items:flex-end;gap:30px" data-at="12.48"><div class="big green">3</div><div class="h" style="margin-bottom:14px;font-size:72px">Ұзақ<br>сақталатын азық</div></div>
+      <div class="chips"><div class="chip" data-pop="14.6">күріш</div><div class="chip" data-pop="15.18">жарма</div><div class="chip" data-pop="15.72">бұршақ</div><div class="chip" data-pop="16.36">жасымық</div><div class="chip" data-pop="17.08">макарон</div><div class="chip" data-pop="17.66">консерві</div><div class="chip" data-pop="18.44">тұз</div><div class="chip" data-pop="18.86">бал</div><div class="chip" data-pop="19.36">өсімдік майы</div></div>
+      <div class="rt green" data-at="20.52" style="margin-top:36px;font-size:50px">Кемінде 1 айлық қор</div>
+    </div>
+    <div class="panel" style="top:70px">
+      <div style="display:flex;align-items:flex-end;gap:30px" data-at="22.4"><div class="big green">4</div><div class="h" style="margin-bottom:14px">Қажетті<br>заттар</div></div>
+      <div class="chips"><div class="chip g" data-pop="23.16">дәрі-дәрмек</div><div class="chip g" data-pop="24">қолма-қол ақша</div><div class="chip g" data-pop="24.8">фонарь</div><div class="chip g" data-pop="25.84">от жағатын құрал</div></div>
+    </div>
+  </div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+const L = 0.3, R = document.querySelector('[data-composition-id="s3"]');
+R.querySelectorAll("[data-at]").forEach(el => {
+  const at = +el.dataset.at + L;
+  tl.fromTo(el, { opacity: 0, y: 46, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at);
+});
+R.querySelectorAll("[data-pop]").forEach(el => {
+  const at = +el.dataset.pop + L;
+  tl.fromTo(el, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+});
+R.querySelectorAll("[data-out]").forEach(el => {
+  const at = +el.dataset.out + L;
+  tl.to(el, { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, at - 0.35);
+  tl.set(el, { visibility: "hidden" }, at);
+});
+R.querySelectorAll("[data-draw]").forEach(el => {
+  const at = +el.dataset.draw + L, len = el.getTotalLength();
+  tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: +(el.dataset.len || 1.2), ease: "power2.inOut" }, at);
+});
+R.querySelectorAll("[data-shrink]").forEach(el => {
+  const [a, d] = el.dataset.shrink.split(",").map(Number);
+  tl.fromTo(el, { scaleX: 1 }, { scaleX: 0.08, duration: d, ease: "power1.in" }, a + L);
+});
+tl.to({}, { duration: 0 }, 0);
+window.__timelines["s3"] = tl;</script>
+</template>
+</body></html>

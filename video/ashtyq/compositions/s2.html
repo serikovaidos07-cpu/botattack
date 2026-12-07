@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script></head><body>
+<template>
+  <style>
+@font-face{font-family:"Inter Display";src:url("assets/fonts/InterDisplay-Black.otf");font-weight:900}
+@font-face{font-family:"InterK";src:url("assets/fonts/Inter-Bold.otf");font-weight:700}
+@font-face{font-family:"InterK";src:url("assets/fonts/Inter-Medium.otf");font-weight:500}:root{--ink:#f4efe6;--muted:#a59c8d;--amber:#f2a93b;--red:#ef4b3f;--green:#6cc57a;--bg:#0d0c0a}
+#s2-root{position:absolute;inset:0;font-family:"InterK",sans-serif;color:var(--ink)}
+.col{position:absolute;left:120px;width:760px;top:300px;height:760px}
+.panel{position:absolute;inset:0}
+.kick{font:700 30px "InterK";letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.kick.red{color:var(--red)} .kick.green{color:var(--green)}
+.h{font:900 92px/1.0 "Inter Display";letter-spacing:-.02em;text-transform:uppercase;margin-top:18px}
+.h.xl{font-size:124px}
+.p{font:500 44px/1.2 "InterK";color:var(--muted);margin-top:28px}
+svg circle,svg rect{transform-box:fill-box;transform-origin:center}
+.amber{color:var(--amber)} .red{color:var(--red)} .green{color:var(--green)}
+.row{display:flex;align-items:center;gap:26px;margin-top:30px}
+.ico{flex:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 38px "Inter Display";color:#0d0c0a}
+.ico.x{background:var(--red)} .ico.v{background:var(--green)} .ico.n{background:var(--amber)}
+.rt{font:700 42px/1.15 "InterK"}
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px}
+.chip{padding:18px 30px;border-radius:999px;border:3px solid var(--amber);font:700 40px "InterK"}
+.chip.g{border-color:var(--green)}
+.big{font:900 200px/0.9 "Inter Display";letter-spacing:-.03em}
+.card{border-radius:28px;padding:30px 34px;margin-top:26px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1)}
+</style>
+  <div id="s2-root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="col">
+    <div class="panel" data-out="8.9">
+      <div class="kick" data-at="0.07">01 · Белгілер</div>
+      <div class="h" data-at="0.2" style="font-size:76px">Аштық бір күнде басталмайды</div>
+      <div class="row" data-at="1.49"><div class="ico n">1</div><div class="rt">Бағалар күрт өседі</div>
+        <svg width="150" height="70" viewBox="0 0 150 70"><path data-draw="1.6" data-len="1" d="M5 62 L45 52 L80 40 L110 22 L145 6" fill="none" stroke="#ef4b3f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="row" data-at="3.08"><div class="ico n">2</div><div class="rt">Жеткізу тоқтайды</div></div>
+      <div class="row" data-at="4.66"><div class="ico n">3</div><div class="rt">Дүкендерде ұзын кезек</div></div>
+      <div class="row" data-at="6.5"><div class="ico n">4</div><div class="rt red">Адамдар дүрбелеңге түседі</div></div>
+    </div>
+    <div class="panel" style="top:120px">
+      <div class="p" data-at="8.95" style="color:var(--ink)">Белгілерді байқасаңыз —</div>
+      <div class="h xl amber" data-at="9.79">Уақыт бар.</div>
+      <div class="h" data-at="10.44">Бірақ көп емес.</div>
+      <div data-at="10.44" style="margin-top:40px;height:22px;border-radius:11px;background:#2a2620;overflow:hidden">
+        <div data-shrink="10.5,0.9" style="height:100%;background:var(--red);transform-origin:left center"></div></div>
+    </div>
+  </div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+const L = 0.3, R = document.querySelector('[data-composition-id="s2"]');
+R.querySelectorAll("[data-at]").forEach(el => {
+  const at = +el.dataset.at + L;
+  tl.fromTo(el, { opacity: 0, y: 46, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at);
+});
+R.querySelectorAll("[data-pop]").forEach(el => {
+  const at = +el.dataset.pop + L;
+  tl.fromTo(el, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+});
+R.querySelectorAll("[data-out]").forEach(el => {
+  const at = +el.dataset.out + L;
+  tl.to(el, { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, at - 0.35);
+  tl.set(el, { visibility: "hidden" }, at);
+});
+R.querySelectorAll("[data-draw]").forEach(el => {
+  const at = +el.dataset.draw + L, len = el.getTotalLength();
+  tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: +(el.dataset.len || 1.2), ease: "power2.inOut" }, at);
+});
+R.querySelectorAll("[data-shrink]").forEach(el => {
+  const [a, d] = el.dataset.shrink.split(",").map(Number);
+  tl.fromTo(el, { scaleX: 1 }, { scaleX: 0.08, duration: d, ease: "power1.in" }, a + L);
+});
+tl.to({}, { duration: 0 }, 0);
+window.__timelines["s2"] = tl;</script>
+</template>
+</body></html>

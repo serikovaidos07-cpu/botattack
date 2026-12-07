@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script></head><body>
+<template>
+  <style>
+@font-face{font-family:"Inter Display";src:url("assets/fonts/InterDisplay-Black.otf");font-weight:900}
+@font-face{font-family:"InterK";src:url("assets/fonts/Inter-Bold.otf");font-weight:700}
+@font-face{font-family:"InterK";src:url("assets/fonts/Inter-Medium.otf");font-weight:500}:root{--ink:#f4efe6;--muted:#a59c8d;--amber:#f2a93b;--red:#ef4b3f;--green:#6cc57a;--bg:#0d0c0a}
+#s6-root{position:absolute;inset:0;font-family:"InterK",sans-serif;color:var(--ink)}
+.col{position:absolute;left:120px;width:760px;top:300px;height:760px}
+.panel{position:absolute;inset:0}
+.kick{font:700 30px "InterK";letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.kick.red{color:var(--red)} .kick.green{color:var(--green)}
+.h{font:900 92px/1.0 "Inter Display";letter-spacing:-.02em;text-transform:uppercase;margin-top:18px}
+.h.xl{font-size:124px}
+.p{font:500 44px/1.2 "InterK";color:var(--muted);margin-top:28px}
+svg circle,svg rect{transform-box:fill-box;transform-origin:center}
+.amber{color:var(--amber)} .red{color:var(--red)} .green{color:var(--green)}
+.row{display:flex;align-items:center;gap:26px;margin-top:30px}
+.ico{flex:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 38px "Inter Display";color:#0d0c0a}
+.ico.x{background:var(--red)} .ico.v{background:var(--green)} .ico.n{background:var(--amber)}
+.rt{font:700 42px/1.15 "InterK"}
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px}
+.chip{padding:18px 30px;border-radius:999px;border:3px solid var(--amber);font:700 40px "InterK"}
+.chip.g{border-color:var(--green)}
+.big{font:900 200px/0.9 "Inter Display";letter-spacing:-.03em}
+.card{border-radius:28px;padding:30px 34px;margin-top:26px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1)}
+</style>
+  <div id="s6-root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div class="col">
+    <div class="kick green" data-at="0">05 · Ұзақ мерзім</div>
+    <div class="panel" style="top:60px" data-out="9.0">
+      <div class="h" data-at="1.15" style="font-size:72px">Жеңетін — <span class="green">өнім өсіре</span> алатын адам</div>
+      <div class="chips"><div class="chip g" data-pop="3" style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#c9a56a"></span>картоп</div><div class="chip g" data-pop="3.44" style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#d98a5b"></span>пияз</div><div class="chip g" data-pop="3.84" style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#f08a2c"></span>сәбіз</div><div class="chip g" data-pop="4.16" style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#7fbf5a"></span>бұршақ</div></div>
+      <div class="card" data-at="6.43"><div class="rt">Тауық <span class="amber">→ жұмыртқа</span></div></div>
+      <div class="card" data-at="6.88"><div class="rt">Ешкі <span class="amber">→ сүт</span></div></div>
+    </div>
+    <div class="panel" style="top:60px">
+      <div class="h xl" data-at="9.8">Жалғыз<br><span class="amber">қалмаңыз</span></div>
+      <svg width="760" height="260" viewBox="0 0 760 260" style="margin-top:20px">
+        <path data-draw="10.70" data-len="0.5" d="M80 130 L300 60" stroke="#f2a93b" stroke-width="4" opacity=".7"/><path data-draw="10.88" data-len="0.5" d="M300 60 L520 150" stroke="#f2a93b" stroke-width="4" opacity=".7"/><path data-draw="11.06" data-len="0.5" d="M520 150 L680 70" stroke="#f2a93b" stroke-width="4" opacity=".7"/><path data-draw="11.24" data-len="0.5" d="M80 130 L260 220" stroke="#f2a93b" stroke-width="4" opacity=".7"/><path data-draw="11.42" data-len="0.5" d="M260 220 L520 150" stroke="#f2a93b" stroke-width="4" opacity=".7"/><path data-draw="11.60" data-len="0.5" d="M300 60 L260 220" stroke="#f2a93b" stroke-width="4" opacity=".7"/>
+        <circle data-pop="10.68" cx="80" cy="130" r="26" fill="#f4efe6"/><circle data-pop="10.83" cx="300" cy="60" r="26" fill="#f4efe6"/><circle data-pop="10.98" cx="520" cy="150" r="26" fill="#f4efe6"/><circle data-pop="11.13" cx="680" cy="70" r="26" fill="#f4efe6"/><circle data-pop="11.28" cx="260" cy="220" r="26" fill="#f4efe6"/>
+      </svg>
+      <div class="p" data-at="12.44" style="color:var(--ink)">Аман қалғандар — бір-біріне көмектескендер.</div>
+    </div>
+  </div>
+  </div>
+  <script>
+const tl = gsap.timeline({ paused: true });
+const L = 0.3, R = document.querySelector('[data-composition-id="s6"]');
+R.querySelectorAll("[data-at]").forEach(el => {
+  const at = +el.dataset.at + L;
+  tl.fromTo(el, { opacity: 0, y: 46, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, at);
+});
+R.querySelectorAll("[data-pop]").forEach(el => {
+  const at = +el.dataset.pop + L;
+  tl.fromTo(el, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+});
+R.querySelectorAll("[data-out]").forEach(el => {
+  const at = +el.dataset.out + L;
+  tl.to(el, { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, at - 0.35);
+  tl.set(el, { visibility: "hidden" }, at);
+});
+R.querySelectorAll("[data-draw]").forEach(el => {
+  const at = +el.dataset.draw + L, len = el.getTotalLength();
+  tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: +(el.dataset.len || 1.2), ease: "power2.inOut" }, at);
+});
+R.querySelectorAll("[data-shrink]").forEach(el => {
+  const [a, d] = el.dataset.shrink.split(",").map(Number);
+  tl.fromTo(el, { scaleX: 1 }, { scaleX: 0.08, duration: d, ease: "power1.in" }, a + L);
+});
+tl.to({}, { duration: 0 }, 0);
+window.__timelines["s6"] = tl;</script>
+</template>
+</body></html>
